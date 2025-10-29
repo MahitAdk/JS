@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur code</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+
+
+    //To change content of h1 after a while
+    const cha=function(){
+        document.querySelector('h1').innerHTML='It has changed'
+    }
+
+
+    //const fixtime=function(){
+        //console.log('Hi')
+    //}//Print after 2sec in the terminal
+    
+        const offf=setTimeout(cha,2000)//For clear time event
+   document.querySelector('#stop').onclick(function(){
+         clearTimeout(offf)
+         console.log('Stopped')
+   })
+
+</script>
+</html>

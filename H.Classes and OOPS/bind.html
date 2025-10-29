@@ -1,0 +1,78 @@
+Skip to content
+Navigation Menu
+Product
+Solutions
+Resources
+Open Source
+Enterprise
+Pricing
+
+Sign in
+Sign up
+hiteshchoudhary
+/
+js-hindi-youtube
+Public
+Code
+Issues
+14
+Pull requests
+52
+Actions
+Projects
+Security
+Insights
+Breadcrumbsjs-hindi-youtube/10_classes_and_oop
+/bind.html
+Go to file
+Latest commit
+ 
+History
+File metadata and controls
+
+Code
+
+Blame
+31 lines (28 loc) · 699 Bytes
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React</title>
+</head>
+<body>
+    <button>Button Clicked</button>
+</body>
+<script>
+    class React {
+        constructor(){
+            this.library = "React"
+            this.server = "https://localhost:300"
+
+            //requirement
+            document
+                .querySelector('button')
+                .addEventListener('click', this.handleClick.bind(this))//Binding this will send all the functions to the server
+
+        }
+        handleClick(){
+            console.log("button clicked");
+            console.log(this.server);
+        }
+    }
+
+    const app = new React()
+</script>
+</html>
+Footer
+© 2025 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Docs
+Contact
+Manage cookies
+Do not share my personal information

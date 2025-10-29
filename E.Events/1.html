@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>htnml Events </title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div >
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop"></li>
+            <li><img width="200px" id="japan" src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="river" src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" ></li>
+            <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+</body>
+<script>
+    //document.getElementById('owl').onclick=function()
+    //{
+        //alert('U clicked this')
+    //}
+
+    //This method is not super effective as might not be able to get the detail happening in the Bg
+    //So we add event listener to the body
+   
+    //document.getElementById('owl').addEventListener('click',function(e){
+    //console.log(e)
+   //},false)
+   
+   //Event propagation
+   document.getElementById('owl').addEventListener('click',function(e){
+    console.log('It is owl')
+   },false)
+
+   document.getElementById('images').addEventListener('click',function(e){
+    console.log('It is images')
+    e.stopPropagation()//Prevent propagation from going up
+   },false)//For false at first the inner element,i.e the owl is printed and then the div while inverse is correct for true
+   //True is termed as bubbling
+   //False is termed as bubbling
+   
+
+   //It is event object within function(mostly browser and environment events)
+   //False is by default
+   //Imp events:type,timestamps,defaultPrevented
+   //target,toElement,srcElement,toTarget
+
+   //clientX,clientY,screenX,screenY
+   //altkey,ctrlkey,shiftkey,keycode
+
+ //To prevent any webpage or website from being accessed we can use a method
+ document.getElementById('google').addEventListener('click',function(e){
+    e.preventDefault()
+ },false)
+
+ //Removing by clicking on it
+ //1st method
+ document.querySelector('#images').addEventListener('click',function(e){
+   if(e.target.tagname==='IMG'){//So that only id with IMG tag is removed
+    let vi=e.target.parentNode
+   vi.remove()
+   }
+})
+
+</script>
+</html>
